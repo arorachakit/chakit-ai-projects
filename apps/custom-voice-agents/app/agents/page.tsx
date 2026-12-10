@@ -295,7 +295,7 @@ export default function Agents() {
                 <span
                   className="font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-0.5 rounded-full"
                   style={{
-                    color: "var(--cup-live)",
+                    color: "var(--cup-accent-d)",
                     background: "color-mix(in srgb, var(--cup-live) 12%, transparent)",
                     border: "1px solid color-mix(in srgb, var(--cup-live) 30%, transparent)",
                   }}
