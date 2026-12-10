@@ -22,9 +22,9 @@ const pie = [
 ];
 
 const PIE_COLORS = [
-  "oklch(0.65 0.18 145)",
-  "oklch(0.58 0.21 40)",
-  "oklch(0.78 0.18 50)",
+  "#2B45E8",
+  "var(--cup-ink)",
+  "var(--cup-ink-3)",
 ];
 
 export default function Analytics() {

@@ -2,49 +2,63 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─────────────────────── Cupertino tokens (chakit.ai) ─────────────────────── */
+/* ─────────────────────── Cobalt Paper tokens (chakit.ai) ─────────────────────── */
 :root {
   color-scheme: light dark;
 
-  --cup-bg:        #FBFBFD;
-  --cup-bg-2:      #F5F5F7;
-  --cup-bg-3:      #EFEFF1;
-  --cup-surface:   #FFFFFF;
-  --cup-surface-2: #F5F5F7;
-  --cup-ink:       #1D1D1F;
-  --cup-ink-2:     #6E6E73;
-  --cup-ink-3:     #86868B;
-  --cup-rule:      rgba(0,0,0,0.08);
-  --cup-rule-2:    rgba(0,0,0,0.16);
-  --cup-shadow-sm: 0 1px 2px rgba(0,0,0,0.04), 0 0 1px rgba(0,0,0,0.04);
-  --cup-shadow-md: 0 6px 20px -8px rgba(0,0,0,0.10), 0 2px 6px rgba(0,0,0,0.04);
-  --cup-shadow-lg: 0 30px 80px -20px rgba(0,0,0,0.18), 0 10px 30px -10px rgba(0,0,0,0.08);
-  --cup-nav-bg:    rgba(251,251,253,0.78);
-  --cup-link:      #0066CC;
-  --cup-link-hi:   #2997FF;
-  --cup-accent:    oklch(0.68 0.21 45);
-  --cup-accent-d:  oklch(0.58 0.21 40);
-  --cup-accent-w:  oklch(0.78 0.18 50);
+  --cup-bg: #F1EEE6;
+  --cup-bg-2: #E9E5DB;
+  --cup-bg-3: #E1DCD0;
+  --cup-surface: #F7F5F0;
+  --cup-surface-2: #EFEBE2;
+  --cup-ink: #0E0F12;
+  --cup-ink-2: #4A4C55;
+  --cup-ink-3: #6E6F75;
+  --cup-rule: rgba(14,15,18,0.10);
+  --cup-rule-2: rgba(14,15,18,0.18);
+  --cup-shadow-sm: 0 1px 2px rgba(14,15,18,0.04), 0 0 1px rgba(14,15,18,0.06);
+  --cup-shadow-md: 0 6px 20px -8px rgba(14,15,18,0.10), 0 2px 6px rgba(14,15,18,0.04);
+  --cup-shadow-lg: 0 30px 80px -20px rgba(14,15,18,0.16), 0 10px 30px -10px rgba(14,15,18,0.06);
+  --cup-nav-bg: rgba(241,238,230,0.82);
+  --cup-link: #0E0F12;
+  --cup-link-hi: #F1EEE6;
+  --cup-accent: #0E0F12;
+  --cup-accent-d: #0E0F12;
+  --cup-accent-w: #F1EEE6;
+  --cup-live: #2B45E8;
+  --cp-paper: #F1EEE6;
+  --cp-ink: #0E0F12;
+  --cp-cobalt: #2B45E8;
 }
 
 html[data-theme="dark"] {
-  --cup-bg:        #000;
-  --cup-bg-2:      #0A0A0C;
-  --cup-bg-3:      #16161A;
-  --cup-surface:   #1C1C1F;
-  --cup-surface-2: #16161A;
-  --cup-ink:       #F5F5F7;
-  --cup-ink-2:     #A1A1A6;
-  --cup-ink-3:     #6E6E73;
-  --cup-rule:      rgba(255,255,255,0.10);
-  --cup-rule-2:    rgba(255,255,255,0.20);
+  --cup-bg: #0E0F12;
+  --cup-bg-2: #15161A;
+  --cup-bg-3: #1C1D22;
+  --cup-surface: #17181C;
+  --cup-surface-2: #121317;
+  --cup-ink: #F1EEE6;
+  --cup-ink-2: #B9B6AE;
+  --cup-ink-3: #85837D;
+  --cup-rule: rgba(241,238,230,0.10);
+  --cup-rule-2: rgba(241,238,230,0.20);
   --cup-shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
   --cup-shadow-md: 0 6px 20px -8px rgba(0,0,0,0.6), 0 2px 6px rgba(0,0,0,0.3);
   --cup-shadow-lg: 0 30px 80px -20px rgba(0,0,0,0.8);
-  --cup-nav-bg:    rgba(10,10,12,0.78);
-  --cup-link:      #2997FF;
-  --cup-link-hi:   #5BB0FF;
+  --cup-nav-bg: rgba(14,15,18,0.82);
+  --cup-link: #F1EEE6;
+  --cup-link-hi: #F1EEE6;
+  --cup-accent: #2B45E8;
+  --cup-accent-d: #F1EEE6;
+  --cup-accent-w: #F1EEE6;
+  --cup-live: #2B45E8;
 }
+/* Cobalt Paper (chakit.ai, 2026-12-10): light = Quiet, dark = paper on ink.
+   Cobalt only for live dots and big blocks. Ink panels in light mode take
+   the dark accents. Ink/paper links carry an underline. */
+.cp-ink-panel { --cup-accent: #2B45E8; --cup-accent-d: #F1EEE6; --cup-accent-w: #F1EEE6; --cup-link: #F1EEE6; }
+a[style*="var(--cup-link"] { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
 
 * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
 html, body { margin: 0; padding: 0; height: 100%; }

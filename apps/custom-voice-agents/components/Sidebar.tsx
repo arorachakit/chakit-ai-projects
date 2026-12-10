@@ -59,7 +59,7 @@ export default function Sidebar() {
         <div className="flex items-center gap-2 mb-2.5">
           <span
             className="inline-block h-2 w-2 rounded-full"
-            style={{ background: 'oklch(0.65 0.18 145)' }}
+            style={{ background: 'var(--cup-live)' }}
           />
           <span
             className="text-[15px] font-semibold tracking-[-0.022em]"

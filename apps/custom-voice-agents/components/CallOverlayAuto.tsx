@@ -129,9 +129,9 @@ export default function CallOverlayAuto() {
   const ss = String(seconds % 60).padStart(2, "0");
   const isLive = status === "oncall";
   const dotColor = isLive
-    ? "oklch(0.65 0.18 145)"
+    ? "var(--cup-live)"
     : status === "error"
-    ? "oklch(0.58 0.21 40)"
+    ? "var(--cup-ink)"
     : "var(--cup-ink-3)";
 
   return createPortal(
@@ -187,7 +187,7 @@ export default function CallOverlayAuto() {
                 style={{
                   background:
                     "linear-gradient(135deg, var(--cup-accent-w), var(--cup-accent-d))",
-                  boxShadow: "0 8px 24px -8px rgba(255,94,31,0.45)",
+                  boxShadow: "var(--cup-shadow-md)",
                 }}
               >
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-white">

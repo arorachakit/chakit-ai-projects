@@ -295,9 +295,9 @@ export default function Agents() {
                 <span
                   className="font-mono text-[10px] uppercase tracking-[0.12em] px-2 py-0.5 rounded-full"
                   style={{
-                    color: "oklch(0.55 0.16 145)",
-                    background: "color-mix(in oklch, oklch(0.65 0.18 145) 12%, transparent)",
-                    border: "1px solid color-mix(in oklch, oklch(0.65 0.18 145) 30%, transparent)",
+                    color: "var(--cup-live)",
+                    background: "color-mix(in srgb, var(--cup-live) 12%, transparent)",
+                    border: "1px solid color-mix(in srgb, var(--cup-live) 30%, transparent)",
                   }}
                 >
                   Live
