@@ -31,7 +31,7 @@ export default function Live() {
         <span
           className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[12px] font-medium tracking-[-0.01em]"
           style={{
-            color: empty ? "var(--cup-ink-3)" : "oklch(0.55 0.16 145)",
+            color: empty ? "var(--cup-ink-3)" : "var(--cup-accent-d)",
             background: "var(--cup-surface)",
             border: "1px solid var(--cup-rule)",
             boxShadow: "var(--cup-shadow-sm)",
@@ -42,7 +42,7 @@ export default function Live() {
             style={{
               background: empty
                 ? "var(--cup-ink-3)"
-                : "oklch(0.65 0.18 145)",
+                : "var(--cup-live)",
               boxShadow: empty
                 ? undefined
                 : "0 0 0 3px rgba(80,180,120,0.20)",
