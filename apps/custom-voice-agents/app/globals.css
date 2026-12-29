@@ -139,7 +139,7 @@ html, body {
 /* Touch: 44px targets, and 16px inputs so iOS does not zoom in on focus */
 .cup-btn { white-space: nowrap; }
 @media (max-width: 1023px), (pointer: coarse) {
-  .cup-btn, .cup-input { min-height: 44px; }
+  .cup-btn, .cup-input:not(textarea) { min-height: 44px; }
   .cup-input { font-size: 16px; }
 }
 

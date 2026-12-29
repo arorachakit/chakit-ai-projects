@@ -85,7 +85,7 @@ export default function Live() {
           ) : (
             <div className="space-y-2.5">
               {lines.map((l, i) => {
-                const isAgent = i % 2 === 1;
+                const isAgent = i % 2 === 0;
                 return (
                   <div
                     key={i}
