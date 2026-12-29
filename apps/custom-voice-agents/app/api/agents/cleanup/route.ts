@@ -53,3 +53,6 @@ export async function POST() {
     }
   );
 }
+
+// Vercel crons send GET; without this every scheduled cleanup returned 405.
+export const GET = POST;

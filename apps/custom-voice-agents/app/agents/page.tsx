@@ -12,7 +12,7 @@ type Voice = { key: string; name: string; voiceId: string };
 
 async function fetchAgents(): Promise<(Agent & { assistantId?: string; displayName?: string })[]> {
   const res = await fetch("/api/agents", { cache: "no-store" });
-  if (!res.ok) return [];
+  if (!res.ok) throw new Error("Failed to load agents");
   try {
     const json = await res.json();
     return Array.isArray(json) ? json : [];
@@ -153,7 +153,7 @@ function Modal({
 
 export default function Agents() {
   const qc = useQueryClient();
-  const { data, isFetching } = useQuery({
+  const { data, isFetching, isPending, isError } = useQuery({
     queryKey: ["agents"],
     queryFn: fetchAgents,
     staleTime: 0,
@@ -330,7 +330,15 @@ export default function Agents() {
             style={{ color: "var(--cup-ink-2)" }}
           >
             <p className="text-[14px] tracking-[-0.012em] m-0">
-              No agents yet. Click <span style={{ color: "var(--cup-ink)" }}>New agent</span> to create one.
+              {isError ? (
+                "Agents could not be loaded right now. Please try again in a few minutes."
+              ) : isPending ? (
+                "Loading agents…"
+              ) : (
+                <>
+                  No agents yet. Click <span style={{ color: "var(--cup-ink)" }}>New agent</span> to create one.
+                </>
+              )}
             </p>
           </div>
         )}
@@ -416,6 +424,11 @@ export default function Agents() {
             </div>
           </div>
         </div>
+        {mCreate.isError && (
+          <p role="alert" className="text-[14px] m-0 mt-4" style={{ color: "var(--cup-ink)" }}>
+            The agent could not be created. Please try again in a few minutes.
+          </p>
+        )}
         <div className="flex justify-end gap-2 mt-5">
           <button onClick={() => setOpen(false)} className="cup-btn">
             Cancel
