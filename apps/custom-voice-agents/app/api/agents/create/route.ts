@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { VapiClient } from "@vapi-ai/server-sdk";
+import { LLM } from "@/lib/llm";
 export const runtime = "nodejs";
 
 const vapi = new VapiClient({ token: process.env.VAPI_API_KEY! });
 const projectTag = process.env.VAPI_PROJECT_TAG || "custom-voice-agents";
 const projectKey = process.env.VAPI_PROJECT_KEY || "cva-demo";
 const NAME_PREFIX = "CVA:";
-const DEFAULT_LLM = "gpt-4o-mini";
 
 const VOICE_MAP: Record<string,string> = {
   sofia:  "21m00Tcm4TlvDq8ikWAM",
@@ -43,8 +43,7 @@ export async function POST(req: NextRequest) {
     const assistant = await vapi.assistants.create({
       name: `${NAME_PREFIX} ${safeName}`,
       model: {
-        provider: "openai",
-        model: DEFAULT_LLM,
+        ...LLM,
         messages: [{ role: "system", content: system }],
 
       },
@@ -72,7 +71,7 @@ export async function POST(req: NextRequest) {
       goal,
       systemPrompt: system,
       voiceId,
-      llmModel: DEFAULT_LLM,
+      llmModel: LLM.model,
       createdAt: assistant.createdAt || new Date().toISOString(),
       updatedAt: assistant.updatedAt || new Date().toISOString(),
       startingWords: startingWords || "",

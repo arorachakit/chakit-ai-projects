@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { VapiClient } from "@vapi-ai/server-sdk";
+import { LLM } from "@/lib/llm";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -42,7 +43,7 @@ export async function GET() {
       goal: a?.metadata?.goal || "",
       systemPrompt: a?.model?.messages?.find?.((m: any) => m.role === "system")?.content || "",
       voiceId: a?.voice?.voiceId || "",
-      llmModel: a?.model?.model || "gpt-4o-mini",
+      llmModel: a?.model?.model || LLM.model,
       createdAt: a?.createdAt || new Date().toISOString(),
       updatedAt: a?.updatedAt || new Date().toISOString(),
       assistantId: a.id,

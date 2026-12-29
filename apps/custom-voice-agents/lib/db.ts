@@ -1,3 +1,4 @@
+import { LLM } from "./llm";
 import { Agent, Call } from "./types";
 
 let agents: Agent[] = [
@@ -7,7 +8,7 @@ let agents: Agent[] = [
     goal: "Qualify inbound leads and book demos",
     systemPrompt: "You are a concise SDR.",
     voiceId: "21m00Tcm4TlvDq8ikWAM", // swap to your 11L voice
-    llmModel: "gpt-4o-mini",
+    llmModel: LLM.model,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   },
@@ -17,7 +18,7 @@ let agents: Agent[] = [
     goal: "Triage support requests and create tickets",
     systemPrompt: "You are a calm support rep.",
     voiceId: "EXAVITQu4vr4xnSDxMaL", // another 11L voice if you want
-    llmModel: "gpt-4o-mini",
+    llmModel: LLM.model,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   },

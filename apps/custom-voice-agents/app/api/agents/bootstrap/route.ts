@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { VapiClient } from "@vapi-ai/server-sdk";
+import { LLM } from "@/lib/llm";
 export const runtime = "nodejs";
 
 const vapi = new VapiClient({ token: process.env.VAPI_API_KEY! });
@@ -16,7 +17,6 @@ export async function POST() {
       endingWords: "I’ve booked it—talk soon!",
       context: "Prospecting B2B leads for demo booking.",
       voiceId: "21m00Tcm4TlvDq8ikWAM",
-      llmModel: "gpt-4o-mini",
     },
     {
       name: "Support Lite",
@@ -25,7 +25,6 @@ export async function POST() {
       endingWords: "Thanks—ticket created.",
       context: "Level‑1 support triage for SaaS.",
       voiceId: "EXAVITQu4vr4xnSDxMaL",
-      llmModel: "gpt-4o-mini",
     },
   ];
 
@@ -41,8 +40,7 @@ export async function POST() {
     const a = await vapi.assistants.create({
       name: `${NAME_PREFIX} ${d.name}`,
       model: {
-        provider: "openai",
-        model: "gpt-4o-mini",
+        ...LLM,
         messages: [{ role: "system", content: system }],
       },
       voice: { provider: VOICE_PROVIDER, voiceId: d.voiceId },

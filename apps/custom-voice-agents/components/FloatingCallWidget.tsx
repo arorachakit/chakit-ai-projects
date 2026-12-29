@@ -41,7 +41,7 @@ export default function FloatingCallWidget({ assistantId }: Props) {
   return (
     <button
       onClick={start}
-      className="fixed bottom-6 right-6 inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-[14px] font-medium tracking-[-0.012em] transition-all hover:scale-[1.04] disabled:opacity-60 disabled:cursor-not-allowed"
+      className="fixed z-40 bottom-5 right-4 lg:bottom-6 lg:right-6 inline-flex items-center gap-2 rounded-full px-5 py-3.5 text-[14px] font-medium tracking-[-0.012em] transition-all hover:scale-[1.04] disabled:opacity-60 disabled:cursor-not-allowed"
       style={{
         background: "var(--cup-ink)",
         color: "var(--cup-bg)",

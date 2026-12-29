@@ -71,7 +71,7 @@ export default function ThemeToggle({ variant = "icon" }: Props) {
       onClick={toggle}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="inline-flex items-center justify-center h-8 w-8 rounded-full transition-colors"
+      className="inline-flex items-center justify-center h-11 w-11 lg:h-8 lg:w-8 rounded-full transition-colors"
       style={{
         color: "var(--cup-ink-2)",
         background: "var(--cup-surface)",

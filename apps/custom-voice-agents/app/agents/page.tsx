@@ -2,7 +2,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Plus, Phone, RefreshCcw, Trash2, Play } from "lucide-react";
+import { Plus, Phone, RefreshCcw, Trash2, Play, X } from "lucide-react";
 import type { Agent } from "@/lib/types";
 import { getVapi } from "@/lib/vapiClient";
 
@@ -108,7 +108,7 @@ function Modal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-[18px] overflow-hidden"
+        className="w-full max-w-lg max-h-[calc(100dvh-32px)] flex flex-col rounded-[18px] overflow-hidden"
         style={{
           background: "var(--cup-surface)",
           border: "1px solid var(--cup-rule)",
@@ -120,7 +120,7 @@ function Modal({
       >
         {/* Mac title bar */}
         <div
-          className="h-9 grid grid-cols-[auto_1fr_auto] items-center px-3.5 gap-3"
+          className="h-11 lg:h-9 shrink-0 grid grid-cols-[auto_1fr_auto] items-center px-3.5 gap-3"
           style={{
             background: "var(--cup-bg-2)",
             borderBottom: "1px solid var(--cup-rule)",
@@ -142,9 +142,17 @@ function Modal({
           >
             new-agent
           </div>
-          <span />
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="lg:hidden h-11 w-11 -mr-3.5 grid place-items-center"
+            style={{ color: "var(--cup-ink-2)" }}
+          >
+            <X size={16} />
+          </button>
         </div>
-        <div className="p-5">{children}</div>
+        <div className="p-5 overflow-y-auto">{children}</div>
       </div>
     </div>,
     document.body
@@ -250,25 +258,27 @@ export default function Agents() {
             </em>
           </h1>
         </div>
-        <div className="flex gap-2 flex-wrap">
+        <div className="flex gap-2 w-full sm:w-auto">
           <button
             onClick={() => qc.invalidateQueries({ queryKey: ["agents"] })}
             className="cup-btn"
             title="Refresh"
+            aria-label="Refresh"
           >
             <RefreshCcw size={14} />
-            {isFetching ? "Refreshing…" : "Refresh"}
+            <span className="hidden sm:inline">{isFetching ? "Refreshing…" : "Refresh"}</span>
           </button>
           <button
             onClick={() => mCleanup.mutate()}
             className="cup-btn"
             title="Run cleanup now"
+            aria-label="Run cleanup now"
             disabled={mCleanup.isPending}
           >
             <Trash2 size={14} />
-            {mCleanup.isPending ? "Cleaning…" : "Cleanup"}
+            <span className="hidden sm:inline">{mCleanup.isPending ? "Cleaning…" : "Cleanup"}</span>
           </button>
-          <button onClick={() => setOpen(true)} className="cup-btn cup-btn-primary">
+          <button onClick={() => setOpen(true)} className="cup-btn cup-btn-primary flex-1 sm:flex-none">
             <Plus size={14} /> New agent
           </button>
         </div>
@@ -439,8 +449,9 @@ export default function Agents() {
               mCreate.mutate(form);
             }}
             className="cup-btn cup-btn-primary"
+            disabled={mCreate.isPending}
           >
-            Create
+            {mCreate.isPending ? "Creating…" : "Create"}
           </button>
         </div>
       </Modal>

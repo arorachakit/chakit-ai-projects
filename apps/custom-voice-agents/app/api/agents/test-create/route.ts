@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { VapiClient } from "@vapi-ai/server-sdk";
+import { LLM } from "@/lib/llm";
 export const runtime = "nodejs";
 
 export async function POST() {
@@ -10,7 +11,7 @@ export async function POST() {
   try {
     const a = await vapi.assistants.create({
       name: "CVA: Minimal Test",
-      model: { provider: "openai", model: "gpt-4o-mini", messages: [{ role: "system", content: "Say hi." }] },
+      model: { ...LLM, messages: [{ role: "system", content: "Say hi." }] },
       voice: { provider: "11labs", voiceId: "21m00Tcm4TlvDq8ikWAM" },
       metadata: { project: projectTag, ephemeral: "true", expiresAt: new Date(Date.now()+5*60*1000).toISOString() }
     });
