@@ -9,7 +9,7 @@ export default function CallOverlayAuto() {
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<
-    "connecting" | "oncall" | "ended" | "error"
+    "connecting" | "oncall" | "ended" | "error" | "mic"
   >("connecting");
   const [seconds, setSeconds] = useState(0);
   const [assistantName, setAssistantName] = useState("Voice Agent");
@@ -65,6 +65,7 @@ export default function CallOverlayAuto() {
   };
 
   const endCall = () => {
+    if (status === "mic") return setOpen(false);
     const v = vapiRef.current || getVapi();
     try {
       (v as any)?.stop?.();
@@ -83,9 +84,10 @@ export default function CallOverlayAuto() {
       openOverlay(undefined, "oncall");
     };
     const onEnd = () => closeOverlay();
-    const onErr = () => {
-      setStatus("error");
+    const onErr = (e: any) => {
       stopTimer();
+      if (e?.stage === "microphone-preflight") return setStatus("mic");
+      setStatus("error");
       setTimeout(() => setOpen(false), 600);
     };
 
@@ -240,6 +242,8 @@ export default function CallOverlayAuto() {
                 "You’re connected. Speak normally; transcripts log in the console."}
               {status === "ended" && "Thanks for testing!"}
               {status === "error" && "We hit a snag. Try again."}
+              {status === "mic" &&
+                "We can’t use your microphone. Allow it in your browser, then try again."}
             </div>
 
             <div className="mt-6 flex justify-end">
@@ -247,7 +251,7 @@ export default function CallOverlayAuto() {
                 onClick={endCall}
                 className="cup-btn cup-btn-primary"
               >
-                End call
+                {status === "mic" ? "Close" : "End call"}
               </button>
             </div>
           </div>
